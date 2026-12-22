@@ -26,6 +26,11 @@ function ensure_users_estimate_column(PDO $pdo): void {
             $pdo->exec('ALTER TABLE users ADD COLUMN can_customer_estimate TINYINT(1) NOT NULL DEFAULT 0');
             $pdo->exec("UPDATE users SET can_customer_estimate = 1 WHERE role = 'ADMIN'");
         }
+        $catCols = $pdo->query("SHOW COLUMNS FROM users LIKE 'can_edit_catalog'")->fetchAll();
+        if (empty($catCols)) {
+            $pdo->exec('ALTER TABLE users ADD COLUMN can_edit_catalog TINYINT(1) NOT NULL DEFAULT 0');
+            $pdo->exec("UPDATE users SET can_edit_catalog = 1 WHERE role = 'ADMIN'");
+        }
     } catch (Throwable $_) {
         // Ignore if table not yet created
     }
@@ -109,8 +114,8 @@ function handle_push(PDO $pdo): void {
     // 0. Upsert users (syncs admin-created logins, permission edits, and password changes)
     $upsertUser = $pdo->prepare(
         'INSERT INTO users
-         (username, display_name, role, password_hash, password_version, can_customer_order, can_manufacturer_order, can_order_logs, can_customer_estimate, device_code, updated_at, deleted_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
+         (username, display_name, role, password_hash, password_version, can_customer_order, can_manufacturer_order, can_order_logs, can_customer_estimate, can_edit_catalog, device_code, updated_at, deleted_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
          ON DUPLICATE KEY UPDATE
             display_name = IF(VALUES(updated_at) >= updated_at, VALUES(display_name), display_name),
             role = IF(VALUES(updated_at) >= updated_at, VALUES(role), role),
@@ -120,6 +125,7 @@ function handle_push(PDO $pdo): void {
             can_manufacturer_order = IF(VALUES(updated_at) >= updated_at, VALUES(can_manufacturer_order), can_manufacturer_order),
             can_order_logs = IF(VALUES(updated_at) >= updated_at, VALUES(can_order_logs), can_order_logs),
             can_customer_estimate = IF(VALUES(updated_at) >= updated_at, VALUES(can_customer_estimate), can_customer_estimate),
+            can_edit_catalog = IF(VALUES(updated_at) >= updated_at, VALUES(can_edit_catalog), can_edit_catalog),
             device_code = IF(VALUES(updated_at) >= updated_at, VALUES(device_code), device_code),
             updated_at = GREATEST(updated_at, VALUES(updated_at)),
             deleted_at = IF(VALUES(updated_at) >= updated_at, NULL, deleted_at)'
@@ -139,6 +145,7 @@ function handle_push(PDO $pdo): void {
             ($isAdm || !empty($u['canManufacturerOrder'])) ? 1 : 0,
             ($isAdm || !empty($u['canOrderLogs'])) ? 1 : 0,
             ($isAdm || !empty($u['canCustomerEstimate'])) ? 1 : 0,
+            ($isAdm || !empty($u['canEditCatalog'])) ? 1 : 0,
             trim((string) ($u['deviceCode'] ?? '')),
             max($serverTime, (int) ($u['updatedAt'] ?? $serverTime)),
         ]);
@@ -519,6 +526,7 @@ function handle_pull(PDO $pdo): void {
         'canManufacturerOrder' => ((int) $row['can_manufacturer_order']) === 1,
         'canOrderLogs' => ((int) $row['can_order_logs']) === 1,
         'canCustomerEstimate' => ((int) ($row['can_customer_estimate'] ?? 0)) === 1,
+        'canEditCatalog' => ((int) ($row['can_edit_catalog'] ?? 0)) === 1,
         'deviceCode' => $row['device_code'],
         'updatedAt' => (int) $row['updated_at'],
     ], $uStmt->fetchAll());

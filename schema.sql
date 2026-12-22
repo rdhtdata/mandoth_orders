@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
     can_manufacturer_order TINYINT(1) NOT NULL DEFAULT 0,
     can_order_logs TINYINT(1) NOT NULL DEFAULT 0,
     can_customer_estimate TINYINT(1) NOT NULL DEFAULT 0,
+    can_edit_catalog TINYINT(1) NOT NULL DEFAULT 0,
     device_code VARCHAR(16) NOT NULL DEFAULT '',
     updated_at BIGINT NOT NULL DEFAULT 0,
     deleted_at BIGINT NULL DEFAULT NULL,
