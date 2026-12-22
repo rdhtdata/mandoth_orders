@@ -2,6 +2,10 @@
 declare(strict_types=1);
 
 session_start();
+if (!file_exists(__DIR__ . '/config.php')) {
+    header('Location: setup.php');
+    exit;
+}
 require_once __DIR__ . '/db.php';
 
 $cfg = load_config();
