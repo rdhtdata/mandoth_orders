@@ -1,0 +1,2810 @@
+[
+  {
+    "code": "K1",
+    "name": "Hand Machine Nagas Kodam",
+    "factory": "Nazeer",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      750.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0
+    ],
+    "imageFile": "K-1.jpg"
+  },
+  {
+    "code": "K2",
+    "name": "Arch Kodam",
+    "factory": "Nazeer",
+    "weights": [
+      500.0,
+      600.0,
+      750.0,
+      1000.0,
+      1250.0
+    ],
+    "imageFile": "K-2.jpg"
+  },
+  {
+    "code": "K3",
+    "name": "Balaji Tayar Kodam",
+    "factory": "Nazeer",
+    "weights": [
+      750.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "K-3.jpg"
+  },
+  {
+    "code": "K4",
+    "name": "Dasavataram Kodam",
+    "factory": "Nazeer",
+    "weights": [
+      750.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "K-4.jpg"
+  },
+  {
+    "code": "K5",
+    "name": "Machine Nagas",
+    "factory": "Nazeer",
+    "weights": [
+      300.0,
+      400.0,
+      500.0,
+      600.0,
+      750.0,
+      1000.0
+    ],
+    "imageFile": "K-5.jpg"
+  },
+  {
+    "code": "D1",
+    "name": "Bell kumkum Box with leg",
+    "factory": "Palani",
+    "weights": [
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0
+    ],
+    "imageFile": "D-1.jpg"
+  },
+  {
+    "code": "D2",
+    "name": "Nagas kumkum Box",
+    "factory": "Palani",
+    "weights": [
+      8.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0
+    ],
+    "imageFile": "D-2.jpg"
+  },
+  {
+    "code": "D3",
+    "name": "Plain kumkum Box",
+    "factory": "Palani",
+    "weights": [
+      8.0,
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0
+    ],
+    "imageFile": "D-3.jpg"
+  },
+  {
+    "code": "D4",
+    "name": "Bell kumkum Box without leg",
+    "factory": "Palani",
+    "weights": [
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0
+    ],
+    "imageFile": "D-4.jpg"
+  },
+  {
+    "code": "D5",
+    "name": "Salangai kumkum Box",
+    "factory": "Palani",
+    "weights": [
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0
+    ],
+    "imageFile": "D-5.jpg"
+  },
+  {
+    "code": "KM1",
+    "name": "Casting Lakshmi Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      60.0,
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0
+    ],
+    "imageFile": "KM-1.jpg"
+  },
+  {
+    "code": "KM2",
+    "name": "Casting LaksmiBalajii Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      60.0,
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0
+    ],
+    "imageFile": "KM-2.jpg"
+  },
+  {
+    "code": "KM3",
+    "name": "Casting Astalaksmi Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      60.0,
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0
+    ],
+    "imageFile": "KM-3.jpg"
+  },
+  {
+    "code": "KM4",
+    "name": "Roundarch casting Kamachi",
+    "factory": "Dilli Babu",
+    "weights": [
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0
+    ],
+    "imageFile": "KM-4.jpg"
+  },
+  {
+    "code": "KM5",
+    "name": "Arch prabavalli Lakshmi Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0
+    ],
+    "imageFile": "KM-5.jpg"
+  },
+  {
+    "code": "KM6",
+    "name": "Arch prabavalli Lakshmi Plain Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      40.0,
+      50.0,
+      60.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "KM-6.jpg"
+  },
+  {
+    "code": "KM7",
+    "name": "Arch Annam Lakshmi Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      60.0,
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0
+    ],
+    "imageFile": "KM-7.jpg"
+  },
+  {
+    "code": "KM8",
+    "name": "Om Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0,
+      100.0
+    ],
+    "imageFile": "KM-8.jpg"
+  },
+  {
+    "code": "KM9",
+    "name": "Murugar Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0,
+      100.0
+    ],
+    "imageFile": "KM-9.jpg"
+  },
+  {
+    "code": "KM10",
+    "name": "Kamchi",
+    "factory": "Naresh",
+    "weights": [
+      10.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0
+    ],
+    "imageFile": "KM-10.jpg"
+  },
+  {
+    "code": "KM11",
+    "name": "Doublesheet Kamachi",
+    "factory": "Naresh",
+    "weights": [
+      40.0,
+      50.0,
+      60.0,
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      225.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0
+    ],
+    "imageFile": "KM-1(1).jpg"
+  },
+  {
+    "code": "PK1",
+    "name": "VNagas Fruit Bowl",
+    "factory": "Kumar",
+    "weights": [
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-1.jpg"
+  },
+  {
+    "code": "PK2",
+    "name": "VPipe Nagas Fruit Bowl",
+    "factory": "Kumar",
+    "weights": [
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-2.jpg"
+  },
+  {
+    "code": "PK3",
+    "name": "Round astalakshmi Pookodai",
+    "factory": "Kumar",
+    "weights": [
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0,
+      750.0,
+      900.0
+    ],
+    "imageFile": "PK-3.jpg"
+  },
+  {
+    "code": "PK4",
+    "name": "Punching Nagas Fruit Bowl",
+    "factory": "Kumar",
+    "weights": [
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-4.jpg"
+  },
+  {
+    "code": "PK5",
+    "name": "Spring Nagas Fruit Bowl",
+    "factory": "Kumar",
+    "weights": [
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-5.jpg"
+  },
+  {
+    "code": "PK6",
+    "name": "Round Nagas Fruit Bowl",
+    "factory": "Kumar",
+    "weights": [
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-6.jpg"
+  },
+  {
+    "code": "PK7",
+    "name": "Hexangle Flower Basket",
+    "factory": "Kumar",
+    "weights": [
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0
+    ],
+    "imageFile": "PK-7.jpg"
+  },
+  {
+    "code": "PK8",
+    "name": "Punching Flower Basket",
+    "factory": "Kumar",
+    "weights": [
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-8.jpg"
+  },
+  {
+    "code": "PK9",
+    "name": "Chettinad Bowl",
+    "factory": "Unassigned",
+    "weights": [
+      150.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-9.jpg"
+  },
+  {
+    "code": "PK10",
+    "name": "Square Flower Basket",
+    "factory": "Kumar",
+    "weights": [
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-10.jpg"
+  },
+  {
+    "code": "PK11",
+    "name": "Owel Flower Basket",
+    "factory": "Kumar",
+    "weights": [
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "PK-11.jpg"
+  },
+  {
+    "code": "C1",
+    "name": "Spring Machine Nagas Cup",
+    "factory": "Arvind",
+    "weights": [
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0
+    ],
+    "imageFile": "C-1.jpg"
+  },
+  {
+    "code": "C2",
+    "name": "V Machine Nagas Cup",
+    "factory": "Arvind",
+    "weights": [
+      15.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0
+    ],
+    "imageFile": "C-2.jpg"
+  },
+  {
+    "code": "SP1",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-1.jpg"
+  },
+  {
+    "code": "SP2",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-2.jpg"
+  },
+  {
+    "code": "SP3",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-3.jpg"
+  },
+  {
+    "code": "SP4",
+    "name": "Shell Plate",
+    "factory": "Mangilal",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-4.jpg"
+  },
+  {
+    "code": "SP5",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-5.jpg"
+  },
+  {
+    "code": "SP6",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-6.jpg"
+  },
+  {
+    "code": "SP7",
+    "name": "Shell Plate",
+    "factory": "Mangilal",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-7.jpg"
+  },
+  {
+    "code": "SP8",
+    "name": "Shell Plate",
+    "factory": "Ismail",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-8.jpg"
+  },
+  {
+    "code": "SP9",
+    "name": "Shell Plate",
+    "factory": "Mangilal",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-9.jpg"
+  },
+  {
+    "code": "SP10",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-10.jpg"
+  },
+  {
+    "code": "SP11",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-11.jpg"
+  },
+  {
+    "code": "SP12",
+    "name": "Shell Plate",
+    "factory": "Mangilal",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-12.jpg"
+  },
+  {
+    "code": "SP13",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-13.jpg"
+  },
+  {
+    "code": "SP14",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-14.jpg"
+  },
+  {
+    "code": "SP15",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-15.jpg"
+  },
+  {
+    "code": "SP16",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-16.jpg"
+  },
+  {
+    "code": "SP17",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-17.jpg"
+  },
+  {
+    "code": "SP18",
+    "name": "Shell Plate",
+    "factory": "Aswa",
+    "weights": [
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "SP-18.jpg"
+  },
+  {
+    "code": "SP19",
+    "name": "Kambi Dye Plate",
+    "factory": "Mangilal",
+    "weights": [
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0
+    ],
+    "imageFile": "SP-19.jpg"
+  },
+  {
+    "code": "SP20",
+    "name": "Kambi Dye Plate",
+    "factory": "Mangilal",
+    "weights": [
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0
+    ],
+    "imageFile": "SP-20.jpg"
+  },
+  {
+    "code": "SP21",
+    "name": "Astalakshmi Thambalam Plate",
+    "factory": "Aswa",
+    "weights": [
+      100.0,
+      150.0,
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0
+    ],
+    "imageFile": "SP-21.jpg"
+  },
+  {
+    "code": "SP22",
+    "name": "Round Kambi Thambalam Plate",
+    "factory": "Mangilal",
+    "weights": [
+      100.0,
+      150.0,
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0
+    ],
+    "imageFile": "SP-22.jpg"
+  },
+  {
+    "code": "SP23",
+    "name": "Machine cutting Thambalam Plate",
+    "factory": "Mangilal",
+    "weights": [
+      100.0,
+      150.0,
+      200.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0
+    ],
+    "imageFile": "SP-23.jpg"
+  },
+  {
+    "code": "SP24",
+    "name": "Salangai Plate",
+    "factory": "Aswa",
+    "weights": [
+      250.0,
+      300.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      750.0
+    ],
+    "imageFile": "SP-24.jpg"
+  },
+  {
+    "code": "SP25",
+    "name": "Salangai Plate",
+    "factory": "Aswa",
+    "weights": [
+      250.0,
+      300.0,
+      400.0,
+      450.0,
+      500.0,
+      600.0,
+      750.0
+    ],
+    "imageFile": "SP-25.jpg"
+  },
+  {
+    "code": "LPS1",
+    "name": "Pooja Plate Set",
+    "factory": "Aswa",
+    "weights": [
+      500.0,
+      750.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "LPS-1.jpg"
+  },
+  {
+    "code": "V1",
+    "name": "Casting Nagas vilakku",
+    "factory": "Shankar",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0,
+      2500.0,
+      3000.0,
+      3500.0,
+      4000.0
+    ],
+    "imageFile": "V-1.jpg"
+  },
+  {
+    "code": "V2",
+    "name": "KKV Nagas vilakku",
+    "factory": "Shankar",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0
+    ],
+    "imageFile": "V-2.jpg"
+  },
+  {
+    "code": "V3",
+    "name": "",
+    "factory": "Ashish",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "V-3.jpg"
+  },
+  {
+    "code": "V4",
+    "name": "Nagas vilakku",
+    "factory": "Hari",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0
+    ],
+    "imageFile": "V-4.jpg"
+  },
+  {
+    "code": "V5",
+    "name": "",
+    "factory": "Hari",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0
+    ],
+    "imageFile": "V-5.jpg"
+  },
+  {
+    "code": "V6",
+    "name": "",
+    "factory": "Hari",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0
+    ],
+    "imageFile": "V-6.jpg"
+  },
+  {
+    "code": "V7",
+    "name": "Short Machine Nagas Vilakku",
+    "factory": "Gopi",
+    "weights": [
+      175.0,
+      200.0,
+      250.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0,
+      1000.0
+    ],
+    "imageFile": "V-7.jpg"
+  },
+  {
+    "code": "V8",
+    "name": "Handmade Nagas Vilakku",
+    "factory": "Shankar",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0
+    ],
+    "imageFile": "V-8.jpg"
+  },
+  {
+    "code": "V9",
+    "name": "",
+    "factory": "Ashish",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0
+    ],
+    "imageFile": "V-9.jpg"
+  },
+  {
+    "code": "V10",
+    "name": "Pipe Nagas Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0,
+      750.0,
+      1000.0
+    ],
+    "imageFile": "V-10.jpg"
+  },
+  {
+    "code": "V11",
+    "name": "Owel Nagas Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0,
+      750.0,
+      1000.0
+    ],
+    "imageFile": "V-11.jpg"
+  },
+  {
+    "code": "V12",
+    "name": "V Pipe Plain Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0
+    ],
+    "imageFile": "V-12.jpg"
+  },
+  {
+    "code": "V13",
+    "name": "Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0
+    ],
+    "imageFile": "V-13.jpg"
+  },
+  {
+    "code": "V14",
+    "name": "Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0
+    ],
+    "imageFile": "V-14.jpg"
+  },
+  {
+    "code": "V15",
+    "name": "Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0
+    ],
+    "imageFile": "V-15.jpg"
+  },
+  {
+    "code": "V16",
+    "name": "Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0
+    ],
+    "imageFile": "V-16.jpg"
+  },
+  {
+    "code": "V17",
+    "name": "Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0
+    ],
+    "imageFile": "V-17.jpg"
+  },
+  {
+    "code": "V18",
+    "name": "Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0
+    ],
+    "imageFile": "V-18.jpg"
+  },
+  {
+    "code": "V19",
+    "name": "Vilakku",
+    "factory": "Ashish",
+    "weights": [
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0
+    ],
+    "imageFile": "V-19.jpg"
+  },
+  {
+    "code": "V20",
+    "name": "Vilakku",
+    "factory": "Shankar",
+    "weights": [
+      2000.0,
+      2500.0,
+      3000.0,
+      3500.0,
+      4000.0
+    ],
+    "imageFile": "V-20.jpg"
+  },
+  {
+    "code": "V21",
+    "name": "Vilakku",
+    "factory": "Shankar",
+    "weights": [
+      2000.0,
+      2500.0,
+      3000.0,
+      3500.0,
+      4000.0
+    ],
+    "imageFile": "V-21.jpg"
+  },
+  {
+    "code": "V22",
+    "name": "Vilakku",
+    "factory": "Shankar",
+    "weights": [
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0,
+      2500.0
+    ],
+    "imageFile": "V-22.jpg"
+  },
+  {
+    "code": "V23",
+    "name": "Vilakku",
+    "factory": "Shankar",
+    "weights": [
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      2000.0
+    ],
+    "imageFile": "V-23.jpg"
+  },
+  {
+    "code": "MG1",
+    "name": "Coak machine Nagas Glass",
+    "factory": "Santhosh",
+    "weights": [
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0
+    ],
+    "imageFile": "MG-1.jpg"
+  },
+  {
+    "code": "MG2",
+    "name": "Pepsi machine Nagas Glass",
+    "factory": "Santhosh",
+    "weights": [
+      25.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0
+    ],
+    "imageFile": "MG-2.jpg"
+  },
+  {
+    "code": "KP1",
+    "name": "Round Kuli Plate",
+    "factory": "Mangilal",
+    "weights": [],
+    "imageFile": "KP-1.jpg"
+  },
+  {
+    "code": "KP2",
+    "name": "Round Rectangle Kuli Plate",
+    "factory": "Mangilal",
+    "weights": [],
+    "imageFile": "KP-2.jpg"
+  },
+  {
+    "code": "KP3",
+    "name": "Owel Puli Plate",
+    "factory": "Mangilal",
+    "weights": [],
+    "imageFile": "KP-3.jpg"
+  },
+  {
+    "code": "KP4",
+    "name": "Square Puli Plate",
+    "factory": "Mangilal",
+    "weights": [],
+    "imageFile": "KP-4.jpg"
+  },
+  {
+    "code": "S1",
+    "name": "Machine Nagas Sombu",
+    "factory": "Ganesh",
+    "weights": [
+      80.0,
+      100.0,
+      125.0,
+      150.0,
+      175.0,
+      200.0,
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      450.0,
+      500.0
+    ],
+    "imageFile": "S-1.jpg"
+  },
+  {
+    "code": "S2",
+    "name": "Casting Sombu",
+    "factory": "Ashish",
+    "weights": [
+      250.0,
+      300.0,
+      350.0,
+      400.0,
+      500.0,
+      600.0
+    ],
+    "imageFile": "S-2.jpg"
+  },
+  {
+    "code": "Av1",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      250.0
+    ],
+    "imageFile": "AV-1.jpg"
+  },
+  {
+    "code": "AV2",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      275.0
+    ],
+    "imageFile": "AV-2.jpg"
+  },
+  {
+    "code": "AV3",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      300.0
+    ],
+    "imageFile": "AV-3.jpg"
+  },
+  {
+    "code": "AV4",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      350.0
+    ],
+    "imageFile": "AV-4.jpg"
+  },
+  {
+    "code": "AV5",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      500.0
+    ],
+    "imageFile": "AV-5.jpg"
+  },
+  {
+    "code": "AV6",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      400.0
+    ],
+    "imageFile": "AV-6.jpg"
+  },
+  {
+    "code": "AV7",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      600.0
+    ],
+    "imageFile": "AV-7.jpg"
+  },
+  {
+    "code": "AV8",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      550.0
+    ],
+    "imageFile": "AV-8.jpg"
+  },
+  {
+    "code": "AV9",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      650.0
+    ],
+    "imageFile": "AV-9.jpg"
+  },
+  {
+    "code": "AV10",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      750.0
+    ],
+    "imageFile": "AV-10.jpg"
+  },
+  {
+    "code": "AV11",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      800.0
+    ],
+    "imageFile": "AV-11.jpg"
+  },
+  {
+    "code": "AV12",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      1200.0
+    ],
+    "imageFile": "AV-12.jpg"
+  },
+  {
+    "code": "AV13",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      1000.0
+    ],
+    "imageFile": "AV-13.jpg"
+  },
+  {
+    "code": "AV14",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      1250.0
+    ],
+    "imageFile": "AV-14.jpg"
+  },
+  {
+    "code": "AV15",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2250.0
+    ],
+    "imageFile": "AV-15.jpg"
+  },
+  {
+    "code": "AV16",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      1500.0
+    ],
+    "imageFile": "AV-16.jpg"
+  },
+  {
+    "code": "AV17",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2000.0
+    ],
+    "imageFile": "AV-17.jpg"
+  },
+  {
+    "code": "AV18",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      1800.0
+    ],
+    "imageFile": "AV-18.jpg"
+  },
+  {
+    "code": "AV19",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2500.0
+    ],
+    "imageFile": "AV-19.jpg"
+  },
+  {
+    "code": "AV20",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2800.0
+    ],
+    "imageFile": "AV-20.jpg"
+  },
+  {
+    "code": "AV21",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2600.0
+    ],
+    "imageFile": "AV-21.jpg"
+  },
+  {
+    "code": "AV22",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-22.jpg"
+  },
+  {
+    "code": "AV23",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3350.0
+    ],
+    "imageFile": "AV-23.jpg"
+  },
+  {
+    "code": "AV24",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3200.0
+    ],
+    "imageFile": "AV-24.jpg"
+  },
+  {
+    "code": "AV25",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      1800.0
+    ],
+    "imageFile": "AV-25.jpg"
+  },
+  {
+    "code": "AV26",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2000.0
+    ],
+    "imageFile": "AV-26.jpg"
+  },
+  {
+    "code": "AV27",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3500.0
+    ],
+    "imageFile": "AV-27.jpg"
+  },
+  {
+    "code": "AV28",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2500.0
+    ],
+    "imageFile": "AV-28.jpg"
+  },
+  {
+    "code": "AV29",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2600.0
+    ],
+    "imageFile": ""
+  },
+  {
+    "code": "AV30",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3500.0
+    ],
+    "imageFile": "AV-30.jpg"
+  },
+  {
+    "code": "AV31",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-31.jpg"
+  },
+  {
+    "code": "AV32",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      4000.0
+    ],
+    "imageFile": "AV-32.jpg"
+  },
+  {
+    "code": "AV33",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3750.0
+    ],
+    "imageFile": "AV-33.jpg"
+  },
+  {
+    "code": "AV34",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-34.jpg"
+  },
+  {
+    "code": "AV35",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2500.0
+    ],
+    "imageFile": "AV-35.jpg"
+  },
+  {
+    "code": "AV36",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2750.0
+    ],
+    "imageFile": "AV-36.jpg"
+  },
+  {
+    "code": "AV37",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-37.jpg"
+  },
+  {
+    "code": "AV38",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3250.0
+    ],
+    "imageFile": "AV-38.jpg"
+  },
+  {
+    "code": "AV39",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2750.0
+    ],
+    "imageFile": "AV-39.jpg"
+  },
+  {
+    "code": "AV40",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2800.0
+    ],
+    "imageFile": "AV-40.jpg"
+  },
+  {
+    "code": "AV41",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-41.jpg"
+  },
+  {
+    "code": "AV42",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      1900.0
+    ],
+    "imageFile": "AV-42.jpg"
+  },
+  {
+    "code": "AV43",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2000.0
+    ],
+    "imageFile": "AV-43.jpg"
+  },
+  {
+    "code": "AV44",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2200.0
+    ],
+    "imageFile": "AV-44.jpg"
+  },
+  {
+    "code": "AV45",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-45.jpg"
+  },
+  {
+    "code": "AV46",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2500.0
+    ],
+    "imageFile": "AV-46.jpg"
+  },
+  {
+    "code": "AV47",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2800.0
+    ],
+    "imageFile": "AV-47.jpg"
+  },
+  {
+    "code": "AV48",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-48.jpg"
+  },
+  {
+    "code": "AV49",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3500.0
+    ],
+    "imageFile": "AV-49.jpg"
+  },
+  {
+    "code": "AV50",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      4000.0
+    ],
+    "imageFile": "AV-50.jpg"
+  },
+  {
+    "code": "AV51",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3500.0
+    ],
+    "imageFile": "AV-51.jpg"
+  },
+  {
+    "code": "AV52",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3200.0
+    ],
+    "imageFile": "AV-52.jpg"
+  },
+  {
+    "code": "AV53",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2000.0
+    ],
+    "imageFile": "AV-53.jpg"
+  },
+  {
+    "code": "AV54",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      2500.0
+    ],
+    "imageFile": "AV-54.jpg"
+  },
+  {
+    "code": "AV55",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-55.jpg"
+  },
+  {
+    "code": "AV56",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AV-56.jpg"
+  },
+  {
+    "code": "AV57",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3500.0
+    ],
+    "imageFile": "AV-57.jpg"
+  },
+  {
+    "code": "AV58",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3600.0
+    ],
+    "imageFile": "AV-58.jpg"
+  },
+  {
+    "code": "AV59",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3800.0
+    ],
+    "imageFile": "AV-59.jpg"
+  },
+  {
+    "code": "AV60",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      3500.0
+    ],
+    "imageFile": "AV-60.jpg"
+  },
+  {
+    "code": "AV61",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      4000.0
+    ],
+    "imageFile": "AV-61.jpg"
+  },
+  {
+    "code": "AV62",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      4500.0
+    ],
+    "imageFile": "AV-62.jpg"
+  },
+  {
+    "code": "AV63",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      6500.0
+    ],
+    "imageFile": "AV-63.jpg"
+  },
+  {
+    "code": "AV64",
+    "name": "Antic vilakku",
+    "factory": "Neh",
+    "weights": [
+      7000.0
+    ],
+    "imageFile": "AV-64.jpg"
+  },
+  {
+    "code": "AWK1",
+    "name": "White Antic Kodam",
+    "factory": "Neh",
+    "weights": [
+      845.0
+    ],
+    "imageFile": "AWK-1.jpg"
+  },
+  {
+    "code": "AWK2",
+    "name": "White Antic Kodam",
+    "factory": "Neh",
+    "weights": [
+      1116.0
+    ],
+    "imageFile": "AWK-2.jpg"
+  },
+  {
+    "code": "AWK3",
+    "name": "White Antic Kodam",
+    "factory": "Neh",
+    "weights": [
+      1385.0
+    ],
+    "imageFile": "AWK-3.jpg"
+  },
+  {
+    "code": "AS1",
+    "name": "Antic Sombu with stone",
+    "factory": "Neh",
+    "weights": [
+      564.0
+    ],
+    "imageFile": "AS-1.jpg"
+  },
+  {
+    "code": "AS2",
+    "name": "Antic Sombu with stone",
+    "factory": "Neh",
+    "weights": [
+      705.0
+    ],
+    "imageFile": "AS-2.jpg"
+  },
+  {
+    "code": "AS3",
+    "name": "Antic Sombu",
+    "factory": "Neh",
+    "weights": [
+      594.0
+    ],
+    "imageFile": "AS-3.jpg"
+  },
+  {
+    "code": "AS4",
+    "name": "Antic Sombu",
+    "factory": "Neh",
+    "weights": [
+      522.0
+    ],
+    "imageFile": "AS-4.jpg"
+  },
+  {
+    "code": "AS5",
+    "name": "Antic Sombu",
+    "factory": "Neh",
+    "weights": [
+      513.0
+    ],
+    "imageFile": "AS-5.jpg"
+  },
+  {
+    "code": "AS6",
+    "name": "Antic Sombu",
+    "factory": "Neh",
+    "weights": [
+      420.0
+    ],
+    "imageFile": "AS-6.jpg"
+  },
+  {
+    "code": "AS7",
+    "name": "Antic Sombu",
+    "factory": "Neh",
+    "weights": [
+      419.0
+    ],
+    "imageFile": "AS-7.jpg"
+  },
+  {
+    "code": "AS8",
+    "name": "Antic Sombu",
+    "factory": "Neh",
+    "weights": [
+      322.0,
+      673.0
+    ],
+    "imageFile": "AS-8.jpg"
+  },
+  {
+    "code": "AS9",
+    "name": "Antic Sombu",
+    "factory": "Neh",
+    "weights": [
+      277.0,
+      486.0
+    ],
+    "imageFile": "AS-9.jpg"
+  },
+  {
+    "code": "AKM1",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      184.0,
+      195.0
+    ],
+    "imageFile": "AKM-1.jpg"
+  },
+  {
+    "code": "AKM2",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      365.0,
+      450.0,
+      608.0,
+      630.0
+    ],
+    "imageFile": "AKM-2.jpg"
+  },
+  {
+    "code": "AKM3",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      493.0,
+      502.0
+    ],
+    "imageFile": "AKM-3.jpg"
+  },
+  {
+    "code": "AKM4",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      391.0,
+      542.0
+    ],
+    "imageFile": "AKM-4.jpg"
+  },
+  {
+    "code": "AKM5",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      436.0,
+      476.0
+    ],
+    "imageFile": "AKM-5.jpg"
+  },
+  {
+    "code": "AKM6",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      417.0,
+      469.0
+    ],
+    "imageFile": "AKM-6.jpg"
+  },
+  {
+    "code": "AKM7",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      316.0,
+      334.0
+    ],
+    "imageFile": "AKM-7.jpg"
+  },
+  {
+    "code": "AKM8",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      397.0,
+      423.0
+    ],
+    "imageFile": "AKM-8.jpg"
+  },
+  {
+    "code": "AKM9",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      115.0,
+      174.0,
+      177.0,
+      248.0,
+      249.0,
+      264.0,
+      294.0,
+      575.0
+    ],
+    "imageFile": "AKM-9.jpg"
+  },
+  {
+    "code": "AKM10",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      114.0,
+      117.0,
+      118.0,
+      161.0,
+      187.0,
+      199.0,
+      224.0,
+      225.0
+    ],
+    "imageFile": "AKM-10.jpg"
+  },
+  {
+    "code": "AKM11",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      114.0,
+      116.0,
+      142.0,
+      160.0,
+      360.0,
+      388.0
+    ],
+    "imageFile": "AKM-11.jpg"
+  },
+  {
+    "code": "AKM12",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      123.0,
+      144.0,
+      250.0,
+      340.0
+    ],
+    "imageFile": "AKM-12.jpg"
+  },
+  {
+    "code": "AKM13",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      332.0
+    ],
+    "imageFile": ""
+  },
+  {
+    "code": "AKM14",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      440.0
+    ],
+    "imageFile": "AKM-14.jpg"
+  },
+  {
+    "code": "AKM15",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      365.0
+    ],
+    "imageFile": "AKM-15.jpg"
+  },
+  {
+    "code": "AKM16",
+    "name": "Antic Kamachi",
+    "factory": "Neh",
+    "weights": [
+      504.0
+    ],
+    "imageFile": "AKM-16.jpg"
+  },
+  {
+    "code": "AM1",
+    "name": "Antic Mandasanam",
+    "factory": "Neh",
+    "weights": [
+      1364.0
+    ],
+    "imageFile": "AM-1.jpg"
+  },
+  {
+    "code": "AM2",
+    "name": "Antic Mandasanam",
+    "factory": "Neh",
+    "weights": [
+      1221.0
+    ],
+    "imageFile": "AM-2.jpg"
+  },
+  {
+    "code": "AM3",
+    "name": "Antic Mandasanam",
+    "factory": "Neh",
+    "weights": [
+      1032.0
+    ],
+    "imageFile": "AM-3.jpg"
+  },
+  {
+    "code": "AM4",
+    "name": "Antic Mandasanam",
+    "factory": "Neh",
+    "weights": [
+      997.0
+    ],
+    "imageFile": "AM-4.jpg"
+  },
+  {
+    "code": "AM5",
+    "name": "Antic Mandasanam",
+    "factory": "Neh",
+    "weights": [
+      931.0
+    ],
+    "imageFile": "AM-5.jpg"
+  },
+  {
+    "code": "AM6",
+    "name": "Antic Mandasanam",
+    "factory": "Neh",
+    "weights": [
+      2539.0
+    ],
+    "imageFile": "AM-6.jpg"
+  },
+  {
+    "code": "AM7",
+    "name": "Antic Mandasanam",
+    "factory": "Neh",
+    "weights": [
+      2500.0
+    ],
+    "imageFile": "AM-7.jpg"
+  },
+  {
+    "code": "AK1",
+    "name": "Antic Kodam",
+    "factory": "Neh",
+    "weights": [
+      146.0
+    ],
+    "imageFile": "AK-1.jpg"
+  },
+  {
+    "code": "AK2",
+    "name": "Antic Kodam",
+    "factory": "Neh",
+    "weights": [
+      1367.0
+    ],
+    "imageFile": "AK-2.jpg"
+  },
+  {
+    "code": "AK3",
+    "name": "Antic Kodam",
+    "factory": "Neh",
+    "weights": [
+      1708.0
+    ],
+    "imageFile": "AK-3.jpg"
+  },
+  {
+    "code": "AK4",
+    "name": "Antic Kodam",
+    "factory": "Neh",
+    "weights": [
+      1687.0
+    ],
+    "imageFile": "AK-4.jpg"
+  },
+  {
+    "code": "AW1",
+    "name": "antic white vilakku",
+    "factory": "Neh",
+    "weights": [
+      1000.0
+    ],
+    "imageFile": "AW-1.jpg"
+  },
+  {
+    "code": "AW2",
+    "name": "antic white vilakku",
+    "factory": "Neh",
+    "weights": [
+      1500.0
+    ],
+    "imageFile": "AW-2.jpg"
+  },
+  {
+    "code": "AW3",
+    "name": "antic white vilakku",
+    "factory": "Neh",
+    "weights": [
+      2000.0
+    ],
+    "imageFile": "AW-3.jpg"
+  },
+  {
+    "code": "AW4",
+    "name": "antic white vilakku",
+    "factory": "Neh",
+    "weights": [
+      2500.0
+    ],
+    "imageFile": "AW-4.jpg"
+  },
+  {
+    "code": "AW5",
+    "name": "antic white vilakku",
+    "factory": "Neh",
+    "weights": [
+      3000.0
+    ],
+    "imageFile": "AW-5.jpg"
+  },
+  {
+    "code": "APS1",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      1138.0
+    ],
+    "imageFile": "APS-1.jpg"
+  },
+  {
+    "code": "APS2",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      1497.0
+    ],
+    "imageFile": "APS-2.jpg"
+  },
+  {
+    "code": "APS3",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      1237.0
+    ],
+    "imageFile": "APS-3.jpg"
+  },
+  {
+    "code": "APS4",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      1500.0
+    ],
+    "imageFile": "APS-4.jpg"
+  },
+  {
+    "code": "APS5",
+    "name": "Antic Pooja Set with stone",
+    "factory": "Neh",
+    "weights": [
+      2000.0
+    ],
+    "imageFile": "APS-5.jpg"
+  },
+  {
+    "code": "APS6",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      1688.0
+    ],
+    "imageFile": "APS-6.jpg"
+  },
+  {
+    "code": "APS7",
+    "name": "Antic Pooja Set with stone",
+    "factory": "Neh",
+    "weights": [
+      1241.0
+    ],
+    "imageFile": "APS-7.jpg"
+  },
+  {
+    "code": "APS8",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      1448.0
+    ],
+    "imageFile": "APS-8.jpg"
+  },
+  {
+    "code": "APS9",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      1308.0
+    ],
+    "imageFile": "APS-9.jpg"
+  },
+  {
+    "code": "APS10",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      2024.0
+    ],
+    "imageFile": "APS-10.jpg"
+  },
+  {
+    "code": "APS11",
+    "name": "Antic Pooja Set",
+    "factory": "Neh",
+    "weights": [
+      1041.0
+    ],
+    "imageFile": "APS-11.jpg"
+  },
+  {
+    "code": "APS12",
+    "name": "Antic Pooja Set with stone",
+    "factory": "Neh",
+    "weights": [
+      1548.0
+    ],
+    "imageFile": "APS-12.jpg"
+  },
+  {
+    "code": "ASP1",
+    "name": "Antic Shell Plate",
+    "factory": "Neh",
+    "weights": [
+      500.0,
+      550.0,
+      600.0,
+      650.0,
+      700.0,
+      750.0,
+      800.0,
+      850.0,
+      900.0,
+      1000.0,
+      1100.0,
+      1250.0
+    ],
+    "imageFile": "ASP-1.jpg"
+  },
+  {
+    "code": "ASP2",
+    "name": "Antic Shell Plate",
+    "factory": "Neh",
+    "weights": [
+      500.0,
+      550.0,
+      600.0,
+      650.0,
+      700.0,
+      750.0,
+      800.0,
+      850.0,
+      900.0,
+      1000.0,
+      1100.0,
+      1250.0
+    ],
+    "imageFile": "ASP-2.jpg"
+  },
+  {
+    "code": "AP1",
+    "name": "Antic pookodai with stone",
+    "factory": "Neh",
+    "weights": [
+      677.0
+    ],
+    "imageFile": "AP-1.jpg"
+  },
+  {
+    "code": "AP2",
+    "name": "Antic pookodai with stone",
+    "factory": "Neh",
+    "weights": [
+      889.0
+    ],
+    "imageFile": "AP-2.jpg"
+  },
+  {
+    "code": "AP3",
+    "name": "Antic pookodai with stone",
+    "factory": "Neh",
+    "weights": [
+      796.0
+    ],
+    "imageFile": "AP-3.jpg"
+  },
+  {
+    "code": "AP4",
+    "name": "Antic pookodai",
+    "factory": "Neh",
+    "weights": [
+      635.0
+    ],
+    "imageFile": "AP-4.jpg"
+  },
+  {
+    "code": "AP5",
+    "name": "Antic pookodai",
+    "factory": "Neh",
+    "weights": [
+      609.0,
+      675.0
+    ],
+    "imageFile": "AP-5.jpg"
+  },
+  {
+    "code": "AP6",
+    "name": "Antic dish",
+    "factory": "Unassigned",
+    "weights": [
+      1442.0
+    ],
+    "imageFile": "AP-6.jpg"
+  }
+]
