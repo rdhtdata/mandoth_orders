@@ -17,6 +17,19 @@ require_api_key();
 $action = $_GET['action'] ?? '';
 $pdo = get_pdo();
 ensure_sync_logs_table($pdo);
+ensure_users_estimate_column($pdo);
+
+function ensure_users_estimate_column(PDO $pdo): void {
+    try {
+        $cols = $pdo->query("SHOW COLUMNS FROM users LIKE 'can_customer_estimate'")->fetchAll();
+        if (empty($cols)) {
+            $pdo->exec('ALTER TABLE users ADD COLUMN can_customer_estimate TINYINT(1) NOT NULL DEFAULT 0');
+            $pdo->exec("UPDATE users SET can_customer_estimate = 1 WHERE role = 'ADMIN'");
+        }
+    } catch (Throwable $_) {
+        // Ignore if table not yet created
+    }
+}
 
 function ensure_sync_logs_table(PDO $pdo): void {
     $pdo->exec(
@@ -96,8 +109,8 @@ function handle_push(PDO $pdo): void {
     // 0. Upsert users (syncs admin-created logins, permission edits, and password changes)
     $upsertUser = $pdo->prepare(
         'INSERT INTO users
-         (username, display_name, role, password_hash, password_version, can_customer_order, can_manufacturer_order, can_order_logs, device_code, updated_at, deleted_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
+         (username, display_name, role, password_hash, password_version, can_customer_order, can_manufacturer_order, can_order_logs, can_customer_estimate, device_code, updated_at, deleted_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
          ON DUPLICATE KEY UPDATE
             display_name = IF(VALUES(updated_at) >= updated_at, VALUES(display_name), display_name),
             role = IF(VALUES(updated_at) >= updated_at, VALUES(role), role),
@@ -106,6 +119,7 @@ function handle_push(PDO $pdo): void {
             can_customer_order = IF(VALUES(updated_at) >= updated_at, VALUES(can_customer_order), can_customer_order),
             can_manufacturer_order = IF(VALUES(updated_at) >= updated_at, VALUES(can_manufacturer_order), can_manufacturer_order),
             can_order_logs = IF(VALUES(updated_at) >= updated_at, VALUES(can_order_logs), can_order_logs),
+            can_customer_estimate = IF(VALUES(updated_at) >= updated_at, VALUES(can_customer_estimate), can_customer_estimate),
             device_code = IF(VALUES(updated_at) >= updated_at, VALUES(device_code), device_code),
             updated_at = GREATEST(updated_at, VALUES(updated_at)),
             deleted_at = IF(VALUES(updated_at) >= updated_at, NULL, deleted_at)'
@@ -114,15 +128,17 @@ function handle_push(PDO $pdo): void {
         $uname = strtolower(trim((string) ($u['username'] ?? '')));
         $phash = trim((string) ($u['passwordHash'] ?? ''));
         if ($uname === '' || $phash === '') continue;
+        $isAdm = strtoupper(trim((string) ($u['role'] ?? 'EMPLOYEE'))) === 'ADMIN';
         $upsertUser->execute([
             $uname,
             trim((string) ($u['displayName'] ?? $uname)),
-            strtoupper(trim((string) ($u['role'] ?? 'EMPLOYEE'))) === 'ADMIN' ? 'ADMIN' : 'EMPLOYEE',
+            $isAdm ? 'ADMIN' : 'EMPLOYEE',
             $phash,
             max(1, (int) ($u['passwordVersion'] ?? 1)),
-            !empty($u['canCustomerOrder']) ? 1 : 0,
-            !empty($u['canManufacturerOrder']) ? 1 : 0,
-            !empty($u['canOrderLogs']) ? 1 : 0,
+            ($isAdm || !empty($u['canCustomerOrder'])) ? 1 : 0,
+            ($isAdm || !empty($u['canManufacturerOrder'])) ? 1 : 0,
+            ($isAdm || !empty($u['canOrderLogs'])) ? 1 : 0,
+            ($isAdm || !empty($u['canCustomerEstimate'])) ? 1 : 0,
             trim((string) ($u['deviceCode'] ?? '')),
             max($serverTime, (int) ($u['updatedAt'] ?? $serverTime)),
         ]);
@@ -502,6 +518,7 @@ function handle_pull(PDO $pdo): void {
         'canCustomerOrder' => ((int) $row['can_customer_order']) === 1,
         'canManufacturerOrder' => ((int) $row['can_manufacturer_order']) === 1,
         'canOrderLogs' => ((int) $row['can_order_logs']) === 1,
+        'canCustomerEstimate' => ((int) ($row['can_customer_estimate'] ?? 0)) === 1,
         'deviceCode' => $row['device_code'],
         'updatedAt' => (int) $row['updated_at'],
     ], $uStmt->fetchAll());

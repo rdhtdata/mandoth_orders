@@ -53,6 +53,13 @@ $pdo->exec(
         INDEX idx_sync_logs_time (synced_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
 );
+try {
+    $estCols = $pdo->query("SHOW COLUMNS FROM users LIKE 'can_customer_estimate'")->fetchAll();
+    if (empty($estCols)) {
+        $pdo->exec('ALTER TABLE users ADD COLUMN can_customer_estimate TINYINT(1) NOT NULL DEFAULT 0');
+        $pdo->exec("UPDATE users SET can_customer_estimate = 1 WHERE role = 'ADMIN'");
+    }
+} catch (Throwable $_) {}
 $tab = $_GET['tab'] ?? 'customer';
 $search = trim((string) ($_GET['q'] ?? ''));
 $fromDate = trim((string) ($_GET['from'] ?? ''));
@@ -107,17 +114,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cCust = ($role === 'ADMIN' || !empty($_POST['can_customer_order'])) ? 1 : 0;
         $cMfg = ($role === 'ADMIN' || !empty($_POST['can_manufacturer_order'])) ? 1 : 0;
         $cLogs = ($role === 'ADMIN' || !empty($_POST['can_order_logs'])) ? 1 : 0;
+        $cEst = ($role === 'ADMIN' || !empty($_POST['can_customer_estimate'])) ? 1 : 0;
         if ($uname !== '' && strlen($pass) >= 4) {
             $hash = hash('sha256', 'SMJ_AUTH_V1:' . $uname . ':' . $pass);
             $pdo->prepare(
-                'INSERT INTO users (username, display_name, role, password_hash, password_version, can_customer_order, can_manufacturer_order, can_order_logs, device_code, updated_at, deleted_at)
-                 VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, NULL)
+                'INSERT INTO users (username, display_name, role, password_hash, password_version, can_customer_order, can_manufacturer_order, can_order_logs, can_customer_estimate, device_code, updated_at, deleted_at)
+                 VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, NULL)
                  ON DUPLICATE KEY UPDATE
                     display_name = VALUES(display_name), role = VALUES(role), password_hash = VALUES(password_hash),
                     password_version = password_version + 1, can_customer_order = VALUES(can_customer_order),
                     can_manufacturer_order = VALUES(can_manufacturer_order), can_order_logs = VALUES(can_order_logs),
+                    can_customer_estimate = VALUES(can_customer_estimate),
                     device_code = VALUES(device_code), updated_at = VALUES(updated_at), deleted_at = NULL'
-            )->execute([$uname, $dname, $role, $hash, $cCust, $cMfg, $cLogs, $dev, $now]);
+            )->execute([$uname, $dname, $role, $hash, $cCust, $cMfg, $cLogs, $cEst, $dev, $now]);
             $flash = "Saved login '{$uname}' ({$role}).";
         } else {
             $flash = 'Username is required and password must be at least 4 characters.';
@@ -502,6 +511,7 @@ function render_login(string $error): void {
           <label style="font-size:12.5px;"><input type="checkbox" name="can_customer_order" checked /> Customer orders</label>
           <label style="font-size:12.5px;"><input type="checkbox" name="can_manufacturer_order" /> Factory orders</label>
           <label style="font-size:12.5px;"><input type="checkbox" name="can_order_logs" /> Order logs</label>
+          <label style="font-size:12.5px;"><input type="checkbox" name="can_customer_estimate" /> Customer estimate</label>
           <button class="btn primary" type="submit">Create login</button>
         </form>
       </div>
@@ -515,6 +525,7 @@ function render_login(string $error): void {
               if ($u['can_customer_order']) $perms[] = 'Customer orders';
               if ($u['can_manufacturer_order']) $perms[] = 'Factory orders';
               if ($u['can_order_logs']) $perms[] = 'Order logs';
+              if (!empty($u['can_customer_estimate'])) $perms[] = 'Customer estimate';
             }
           ?>
             <tr>
