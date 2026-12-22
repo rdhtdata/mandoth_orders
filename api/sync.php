@@ -80,14 +80,49 @@ try {
         handle_push($pdo);
     } elseif ($action === 'pull') {
         handle_pull($pdo);
+    } elseif ($action === 'image') {
+        handle_image_download();
     } else {
-        json_response(['ok' => false, 'error' => 'Unknown action. Use ping, push, or pull.'], 400);
+        json_response(['ok' => false, 'error' => 'Unknown action. Use ping, push, pull, or image.'], 400);
     }
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
     json_response(['ok' => false, 'error' => $e->getMessage()], 500);
+}
+
+function get_uploads_dir(): string {
+    // Store uploaded product images outside public_html so Git deploys never erase them
+    $outside = dirname(__DIR__, 2) . '/mandoth_uploads/product_images';
+    if (!is_dir($outside)) {
+        @mkdir($outside, 0755, true);
+    }
+    if (is_dir($outside) && is_writable($outside)) {
+        return $outside;
+    }
+    $fallback = dirname(__DIR__) . '/uploads/product_images';
+    if (!is_dir($fallback)) {
+        @mkdir($fallback, 0755, true);
+    }
+    return $fallback;
+}
+
+function handle_image_download(): void {
+    $file = basename(trim((string) ($_GET['file'] ?? '')));
+    if ($file === '' || !preg_match('/^[A-Za-z0-9._-]+$/', $file)) {
+        http_response_code(400);
+        exit;
+    }
+    $path = get_uploads_dir() . '/' . $file;
+    if (!file_exists($path)) {
+        http_response_code(404);
+        exit;
+    }
+    header('Content-Type: image/jpeg');
+    header('Content-Length: ' . filesize($path));
+    readfile($path);
+    exit;
 }
 
 function handle_push(PDO $pdo): void {
@@ -183,12 +218,21 @@ function handle_push(PDO $pdo): void {
         $mergedWeights = array_values(array_unique(array_filter(array_merge($existingWeights, $incomingWeights), fn($w) => $w > 0)));
         sort($mergedWeights, SORT_NUMERIC);
 
+        $imgFile = basename(trim((string) ($p['imageFile'] ?? '')));
+        $imgB64 = trim((string) ($p['imageBase64'] ?? ''));
+        if ($imgFile !== '' && $imgB64 !== '' && preg_match('/^[A-Za-z0-9._-]+$/', $imgFile)) {
+            $decoded = base64_decode($imgB64, true);
+            if ($decoded !== false && strlen($decoded) > 0 && strlen($decoded) <= 2_000_000) {
+                @file_put_contents(get_uploads_dir() . '/' . $imgFile, $decoded, LOCK_EX);
+            }
+        }
+
         $upsertProd->execute([
             $code,
             trim((string) ($p['name'] ?? '')),
             trim((string) ($p['factory'] ?? 'Unassigned')) ?: 'Unassigned',
             json_encode($mergedWeights),
-            trim((string) ($p['imageFile'] ?? '')),
+            $imgFile,
             $serverTime,
         ]);
         $pushedProducts++;
