@@ -35,11 +35,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             ]);
 
-            // 2. Run schema.sql
+            // 2. Run schema.sql (strip SQL comment lines before splitting statements)
             $schemaSql = (string) file_get_contents(__DIR__ . '/schema.sql');
+            $cleanSql = (string) preg_replace('/^\s*--.*$/m', '', $schemaSql);
             $statements = array_filter(
-                array_map('trim', explode(';', $schemaSql)),
-                fn($s) => $s !== '' && !str_starts_with($s, '--')
+                array_map('trim', explode(';', $cleanSql)),
+                fn($s) => $s !== ''
             );
             foreach ($statements as $sql) {
                 $pdo->exec($sql);
