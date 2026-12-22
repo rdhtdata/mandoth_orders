@@ -103,3 +103,15 @@ CREATE TABLE IF NOT EXISTS manufacturer_order_items (
     INDEX idx_moi_order (order_id),
     CONSTRAINT fk_moi_order FOREIGN KEY (order_id) REFERENCES manufacturer_orders(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS sync_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(64) NOT NULL DEFAULT '',
+    employee_name VARCHAR(120) NOT NULL DEFAULT '',
+    device_code VARCHAR(32) NOT NULL DEFAULT '',
+    sync_type VARCHAR(32) NOT NULL DEFAULT 'auto',
+    pushed_count INT NOT NULL DEFAULT 0,
+    pulled_count INT NOT NULL DEFAULT 0,
+    synced_at BIGINT NOT NULL DEFAULT 0,
+    INDEX idx_sync_logs_time (synced_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

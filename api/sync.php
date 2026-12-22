@@ -16,6 +16,35 @@ require_api_key();
 
 $action = $_GET['action'] ?? '';
 $pdo = get_pdo();
+ensure_sync_logs_table($pdo);
+
+function ensure_sync_logs_table(PDO $pdo): void {
+    $pdo->exec(
+        'CREATE TABLE IF NOT EXISTS sync_logs (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY,
+            username VARCHAR(64) NOT NULL DEFAULT "",
+            employee_name VARCHAR(120) NOT NULL DEFAULT "",
+            device_code VARCHAR(32) NOT NULL DEFAULT "",
+            sync_type VARCHAR(32) NOT NULL DEFAULT "auto",
+            pushed_count INT NOT NULL DEFAULT 0,
+            pulled_count INT NOT NULL DEFAULT 0,
+            synced_at BIGINT NOT NULL DEFAULT 0,
+            INDEX idx_sync_logs_time (synced_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+    );
+}
+
+function record_sync_log(PDO $pdo, string $username, string $employeeName, string $deviceCode, string $syncType, int $pushed, int $pulled, int $serverTime): void {
+    $pdo->prepare(
+        'INSERT INTO sync_logs (username, employee_name, device_code, sync_type, pushed_count, pulled_count, synced_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)'
+    )->execute([$username, $employeeName, $deviceCode, $syncType, $pushed, $pulled, $serverTime]);
+
+    // Keep only the latest 50 sync records
+    $pdo->exec(
+        'DELETE FROM sync_logs WHERE id NOT IN (SELECT id FROM (SELECT id FROM sync_logs ORDER BY id DESC LIMIT 50) AS keep_rows)'
+    );
+}
 
 try {
     if ($action === 'ping') {
@@ -51,8 +80,10 @@ function handle_push(PDO $pdo): void {
     }
 
     $serverTime = now_ms();
+    $username = strtolower(trim((string) ($body['username'] ?? '')));
     $deviceCode = trim((string) ($body['deviceCode'] ?? ''));
     $employeeName = trim((string) ($body['employeeName'] ?? ''));
+    $syncType = !empty($body['force']) ? 'force_push' : 'push';
 
     $pushedProducts = 0;
     $pushedCustomerOrders = 0;
@@ -345,6 +376,9 @@ function handle_push(PDO $pdo): void {
 
     $pdo->commit();
 
+    $totalPushed = $pushedUsers + $pushedProducts + $pushedCustomerOrders + $pushedManufacturerOrders + $deletedCount;
+    record_sync_log($pdo, $username, $employeeName, $deviceCode, $syncType, $totalPushed, 0, $serverTime);
+
     json_response([
         'ok' => true,
         'serverTime' => $serverTime,
@@ -475,6 +509,25 @@ function handle_pull(PDO $pdo): void {
     $delUStmt = $pdo->prepare('SELECT username FROM users WHERE deleted_at IS NOT NULL AND updated_at > ?');
     $delUStmt->execute([$since]);
     $deletedUsernames = $delUStmt->fetchAll(PDO::FETCH_COLUMN);
+
+    // Record pull sync event if caller identified themselves (or forced sync)
+    $pullUser = strtolower(trim((string) ($_GET['username'] ?? '')));
+    $pullEmp = trim((string) ($_GET['employee'] ?? ''));
+    $pullDev = trim((string) ($_GET['device'] ?? ''));
+    $isForce = !empty($_GET['force']);
+    $totalPulled = count($users) + count($products) + count($customerOrders) + count($manufacturerOrders);
+    if ($isForce || $pullUser !== '' || $pullEmp !== '') {
+        record_sync_log(
+            $pdo,
+            $pullUser,
+            $pullEmp,
+            $pullDev,
+            $isForce ? 'force_sync' : 'auto_sync',
+            (int) ($_GET['pushed'] ?? 0),
+            $totalPulled,
+            $serverTime
+        );
+    }
 
     json_response([
         'ok' => true,

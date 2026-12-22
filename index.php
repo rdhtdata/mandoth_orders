@@ -40,6 +40,19 @@ if (!$isLoggedIn) {
 }
 
 $pdo = get_pdo();
+$pdo->exec(
+    'CREATE TABLE IF NOT EXISTS sync_logs (
+        id BIGINT AUTO_INCREMENT PRIMARY KEY,
+        username VARCHAR(64) NOT NULL DEFAULT "",
+        employee_name VARCHAR(120) NOT NULL DEFAULT "",
+        device_code VARCHAR(32) NOT NULL DEFAULT "",
+        sync_type VARCHAR(32) NOT NULL DEFAULT "auto",
+        pushed_count INT NOT NULL DEFAULT 0,
+        pulled_count INT NOT NULL DEFAULT 0,
+        synced_at BIGINT NOT NULL DEFAULT 0,
+        INDEX idx_sync_logs_time (synced_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+);
 $tab = $_GET['tab'] ?? 'customer';
 $search = trim((string) ($_GET['q'] ?? ''));
 $fromDate = trim((string) ($_GET['from'] ?? ''));
@@ -159,12 +172,14 @@ $totalCo = (int) $pdo->query('SELECT COUNT(*) FROM customer_orders WHERE deleted
 $totalMo = (int) $pdo->query('SELECT COUNT(*) FROM manufacturer_orders WHERE deleted_at IS NULL')->fetchColumn();
 $totalProd = (int) $pdo->query('SELECT COUNT(*) FROM products')->fetchColumn();
 $totalUsers = (int) $pdo->query('SELECT COUNT(*) FROM users WHERE deleted_at IS NULL')->fetchColumn();
+$totalSyncLogs = (int) $pdo->query('SELECT COUNT(*) FROM sync_logs')->fetchColumn();
 
 // Load tab data
 $customerOrders = [];
 $manufacturerOrders = [];
 $products = [];
 $usersList = [];
+$syncLogs = [];
 
 if ($tab === 'customer') {
     $where = ['deleted_at IS NULL'];
@@ -212,6 +227,8 @@ if ($tab === 'customer') {
     unset($mo);
 } elseif ($tab === 'users') {
     $usersList = $pdo->query('SELECT * FROM users WHERE deleted_at IS NULL ORDER BY role ASC, username ASC')->fetchAll();
+} elseif ($tab === 'sync_logs') {
+    $syncLogs = $pdo->query('SELECT * FROM sync_logs ORDER BY id DESC LIMIT 50')->fetchAll();
 } else {
     $params = [];
     $sql = 'SELECT * FROM products';
@@ -356,6 +373,7 @@ function render_login(string $error): void {
     <a class="tab <?= $tab === 'manufacturer' ? 'active' : '' ?>" href="?tab=manufacturer">Manufacturer orders (<?= $totalMo ?>)</a>
     <a class="tab <?= $tab === 'products' ? 'active' : '' ?>" href="?tab=products">Catalog &amp; weights (<?= $totalProd ?>)</a>
     <a class="tab <?= $tab === 'users' ? 'active' : '' ?>" href="?tab=users">Users &amp; logins (<?= $totalUsers ?>)</a>
+    <a class="tab <?= $tab === 'sync_logs' ? 'active' : '' ?>" href="?tab=sync_logs">Sync history (<?= $totalSyncLogs ?>/50)</a>
   </div>
 
   <form class="toolbar" method="get">
@@ -528,6 +546,36 @@ function render_login(string $error): void {
           <?php endforeach; ?>
         </tbody>
       </table>
+
+    <?php elseif ($tab === 'sync_logs'): ?>
+      <?php if (empty($syncLogs)): ?>
+        <div class="order-row" style="color:var(--muted);">No sync events recorded yet.</div>
+      <?php else: ?>
+        <table>
+          <thead><tr><th>Date &amp; Time</th><th>Employee</th><th>Username</th><th>Device</th><th>Type</th><th>Pushed</th><th>Pulled</th></tr></thead>
+          <tbody>
+            <?php foreach ($syncLogs as $sl):
+              $ts = (int) floor(((int) $sl['synced_at']) / 1000);
+              $when = $ts > 0 ? date('d M Y, h:i:s A', $ts) : '—';
+              $typeLabel = match ($sl['sync_type']) {
+                'force_sync', 'force_push' => 'Force sync',
+                'push' => 'Push',
+                default => 'Auto sync',
+              };
+            ?>
+              <tr>
+                <td><?= h($when) ?></td>
+                <td><strong><?= h($sl['employee_name'] ?: '—') ?></strong></td>
+                <td><?= h($sl['username'] ? '@' . $sl['username'] : '—') ?></td>
+                <td><?= h($sl['device_code'] ?: '—') ?></td>
+                <td><span class="tag"><?= h($typeLabel) ?></span></td>
+                <td><?= (int) $sl['pushed_count'] ?></td>
+                <td><?= (int) $sl['pulled_count'] ?></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      <?php endif; ?>
 
     <?php else: ?>
       <table>
