@@ -1,18 +1,36 @@
 <?php
 declare(strict_types=1);
 
+function resolve_config_path(): ?string {
+    $outsidePath = dirname(__DIR__) . '/mandoth_config.php';
+    $localPath = __DIR__ . '/config.php';
+
+    // If local config.php exists inside public_html, mirror it safely outside public_html
+    if (file_exists($localPath) && !file_exists($outsidePath)) {
+        @copy($localPath, $outsidePath);
+    }
+
+    if (file_exists($outsidePath)) {
+        return $outsidePath;
+    }
+    if (file_exists($localPath)) {
+        return $localPath;
+    }
+    return null;
+}
+
 function load_config(): array {
     static $cfg = null;
     if ($cfg !== null) {
         return $cfg;
     }
-    $path = __DIR__ . '/config.php';
-    if (!file_exists($path)) {
+    $path = resolve_config_path();
+    if ($path === null) {
         http_response_code(500);
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode([
             'ok' => false,
-            'error' => 'Missing config.php. Copy config.example.php to config.php and configure Hostinger DB credentials.',
+            'error' => 'Missing config.php. Visit setup.php to complete one-click setup.',
         ]);
         exit;
     }

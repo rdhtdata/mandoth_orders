@@ -5,8 +5,9 @@ declare(strict_types=1);
  * One-Click Setup Wizard for Sri Mandoth Jewellers (orders.mandoth.com).
  * Automatically locks itself once config.php is created.
  */
+$outsideConfigPath = dirname(__DIR__) . '/mandoth_config.php';
 $configPath = __DIR__ . '/config.php';
-if (file_exists($configPath)) {
+if (file_exists($outsideConfigPath) || file_exists($configPath)) {
     header('Location: index.php');
     exit;
 }
@@ -88,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
             $uStmt->execute([$adminUser, 'Administrator', $adminHash, $nowMs]);
 
-            // 5. Write config.php on Hostinger
+            // 5. Save config outside public_html (survives Git deploys) and mirror inside public_html if writable
             $configPhp = "<?php\nreturn " . var_export([
                 'db_host' => $dbHost,
                 'db_name' => $dbName,
@@ -100,8 +101,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'timezone' => 'Asia/Kolkata',
             ], true) . ";\n";
 
-            if (file_put_contents($configPath, $configPhp, LOCK_EX) === false) {
-                throw new RuntimeException('Could not write config.php. Check folder write permissions on Hostinger.');
+            $savedOutside = @file_put_contents($outsideConfigPath, $configPhp, LOCK_EX) !== false;
+            $savedLocal = @file_put_contents($configPath, $configPhp, LOCK_EX) !== false;
+            if (!$savedOutside && !$savedLocal) {
+                throw new RuntimeException('Could not write config file. Check folder write permissions on Hostinger.');
             }
 
             $done = true;

@@ -2,11 +2,11 @@
 declare(strict_types=1);
 
 session_start();
-if (!file_exists(__DIR__ . '/config.php')) {
+require_once __DIR__ . '/db.php';
+if (resolve_config_path() === null) {
     header('Location: setup.php');
     exit;
 }
-require_once __DIR__ . '/db.php';
 
 $cfg = load_config();
 $error = '';
