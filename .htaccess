@@ -1,0 +1,17 @@
+# Prevent directory browsing
+Options -Indexes
+
+# Tell all search engines and crawlers never to index, follow, or cache any URL
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+</IfModule>
+
+# Block direct web access to sensitive config, SQL, JSON, and git files
+<FilesMatch "(?i)^(config(\.example)?\.php|schema\.sql|catalog_seed\.json|README\.md|\.gitignore|\.env)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.git(/|$) - [F,L]
+</IfModule>

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../db.php';
 
+header('X-Robots-Tag: noindex, nofollow, noarchive, nosnippet');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Headers: Content-Type, X-API-Key, Authorization');
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
@@ -30,6 +31,22 @@ function ensure_users_estimate_column(PDO $pdo): void {
         if (empty($catCols)) {
             $pdo->exec('ALTER TABLE users ADD COLUMN can_edit_catalog TINYINT(1) NOT NULL DEFAULT 0');
             $pdo->exec("UPDATE users SET can_edit_catalog = 1 WHERE role = 'ADMIN'");
+        }
+        $moCol = $pdo->query("SHOW COLUMNS FROM customer_order_items LIKE 'compiled_mo_no'")->fetchAll();
+        if (empty($moCol)) {
+            $pdo->exec('ALTER TABLE customer_order_items ADD COLUMN compiled_mo_no VARCHAR(64) NOT NULL DEFAULT ""');
+        }
+        $coUpdCol = $pdo->query("SHOW COLUMNS FROM customer_orders LIKE 'updated_by'")->fetchAll();
+        if (empty($coUpdCol)) {
+            $pdo->exec('ALTER TABLE customer_orders ADD COLUMN updated_by VARCHAR(120) NOT NULL DEFAULT ""');
+        }
+        $coiRemCol = $pdo->query("SHOW COLUMNS FROM customer_order_items LIKE 'remarks'")->fetchAll();
+        if (empty($coiRemCol)) {
+            $pdo->exec('ALTER TABLE customer_order_items ADD COLUMN remarks TEXT NOT NULL');
+        }
+        $moiRemCol = $pdo->query("SHOW COLUMNS FROM manufacturer_order_items LIKE 'remarks'")->fetchAll();
+        if (empty($moiRemCol)) {
+            $pdo->exec('ALTER TABLE manufacturer_order_items ADD COLUMN remarks TEXT NOT NULL');
         }
     } catch (Throwable $_) {
         // Ignore if table not yet created
@@ -242,21 +259,21 @@ function handle_push(PDO $pdo): void {
     $findCo = $pdo->prepare('SELECT id FROM customer_orders WHERE order_uuid = ?');
     $insertCo = $pdo->prepare(
         'INSERT INTO customer_orders
-         (order_uuid, order_no, customer_name, customer_phone, notes, order_date, order_time, total_weight, created_by, device_code, created_at, updated_at, deleted_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)'
+         (order_uuid, order_no, customer_name, customer_phone, notes, order_date, order_time, total_weight, created_by, updated_by, device_code, created_at, updated_at, deleted_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)'
     );
     $updateCo = $pdo->prepare(
         'UPDATE customer_orders SET
             order_no = ?, customer_name = ?, customer_phone = ?, notes = ?,
             order_date = ?, order_time = ?, total_weight = ?,
-            created_by = ?, device_code = ?, updated_at = ?, deleted_at = NULL
+            created_by = ?, updated_by = ?, device_code = ?, updated_at = ?, deleted_at = NULL
          WHERE id = ?'
     );
     $delCoItems = $pdo->prepare('DELETE FROM customer_order_items WHERE order_id = ?');
     $insCoItem = $pdo->prepare(
         'INSERT INTO customer_order_items
-         (order_id, sl_no, product_code, product_name, factory, weight, quantity, purity, total_weight, image_file)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+         (order_id, sl_no, product_code, product_name, factory, weight, quantity, purity, total_weight, image_file, compiled_mo_no, remarks)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
 
     foreach (($body['customerOrders'] ?? []) as $co) {
@@ -271,6 +288,7 @@ function handle_push(PDO $pdo): void {
         }
 
         $createdBy = trim((string) ($co['createdBy'] ?? '')) ?: $employeeName;
+        $updatedBy = trim((string) ($co['updatedBy'] ?? ''));
         $findCo->execute([$uuid]);
         $existingId = $findCo->fetchColumn();
 
@@ -285,6 +303,7 @@ function handle_push(PDO $pdo): void {
                 trim((string) ($co['orderTime'] ?? '00:00')) ?: '00:00',
                 $totalWt,
                 $createdBy,
+                $updatedBy,
                 $deviceCode,
                 $serverTime,
                 $orderId,
@@ -301,6 +320,7 @@ function handle_push(PDO $pdo): void {
                 trim((string) ($co['orderTime'] ?? '00:00')) ?: '00:00',
                 $totalWt,
                 $createdBy,
+                $updatedBy,
                 $deviceCode,
                 (int) ($co['createdAt'] ?? $serverTime),
                 $serverTime,
@@ -323,6 +343,8 @@ function handle_push(PDO $pdo): void {
                 trim((string) ($it['purity'] ?? '92.5%')) ?: '92.5%',
                 (float) ($it['totalWeight'] ?? ($wt * $qty)),
                 trim((string) ($it['imageFile'] ?? '')),
+                trim((string) ($it['compiledMoNo'] ?? '')),
+                trim((string) ($it['remarks'] ?? '')),
             ]);
             $sl++;
         }
@@ -345,8 +367,8 @@ function handle_push(PDO $pdo): void {
     $delMoItems = $pdo->prepare('DELETE FROM manufacturer_order_items WHERE order_id = ?');
     $insMoItem = $pdo->prepare(
         'INSERT INTO manufacturer_order_items
-         (order_id, sl_no, product_code, product_name, weight, quantity, purity, total_weight, image_file, source_order_nos)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+         (order_id, sl_no, product_code, product_name, weight, quantity, purity, total_weight, image_file, source_order_nos, remarks)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
 
     foreach (($body['manufacturerOrders'] ?? []) as $mo) {
@@ -414,6 +436,7 @@ function handle_push(PDO $pdo): void {
                 (float) ($it['totalWeight'] ?? ($wt * $qty)),
                 trim((string) ($it['imageFile'] ?? '')),
                 trim((string) ($it['sourceOrderNos'] ?? '')),
+                trim((string) ($it['remarks'] ?? '')),
             ]);
             $sl++;
         }
@@ -494,6 +517,8 @@ function handle_pull(PDO $pdo): void {
             'purity' => $it['purity'],
             'totalWeight' => (float) $it['total_weight'],
             'imageFile' => $it['image_file'],
+            'compiledMoNo' => (string) ($it['compiled_mo_no'] ?? ''),
+            'remarks' => (string) ($it['remarks'] ?? ''),
         ], $coItemStmt->fetchAll());
 
         $customerOrders[] = [
@@ -506,6 +531,7 @@ function handle_pull(PDO $pdo): void {
             'orderTime' => $row['order_time'],
             'totalWeight' => (float) $row['total_weight'],
             'createdBy' => $row['created_by'],
+            'updatedBy' => (string) ($row['updated_by'] ?? ''),
             'createdAt' => (int) $row['created_at'],
             'updatedAt' => (int) $row['updated_at'],
             'items' => $items,
@@ -530,6 +556,7 @@ function handle_pull(PDO $pdo): void {
             'totalWeight' => (float) $it['total_weight'],
             'imageFile' => $it['image_file'],
             'sourceOrderNos' => $it['source_order_nos'],
+            'remarks' => (string) ($it['remarks'] ?? ''),
         ], $moItemStmt->fetchAll());
 
         $rawDates = trim((string) $row['source_dates']);

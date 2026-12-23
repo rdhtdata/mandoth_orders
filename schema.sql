@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS customer_orders (
     order_time CHAR(5) NOT NULL DEFAULT '00:00',
     total_weight DOUBLE NOT NULL DEFAULT 0,
     created_by VARCHAR(120) NOT NULL DEFAULT '',
+    updated_by VARCHAR(120) NOT NULL DEFAULT '',
     device_code VARCHAR(32) NOT NULL DEFAULT '',
     created_at BIGINT NOT NULL DEFAULT 0,
     updated_at BIGINT NOT NULL DEFAULT 0,
@@ -65,6 +66,8 @@ CREATE TABLE IF NOT EXISTS customer_order_items (
     purity VARCHAR(16) NOT NULL DEFAULT '92.5%',
     total_weight DOUBLE NOT NULL DEFAULT 0,
     image_file VARCHAR(120) NOT NULL DEFAULT '',
+    compiled_mo_no VARCHAR(64) NOT NULL DEFAULT '',
+    remarks TEXT NOT NULL,
     INDEX idx_coi_order (order_id),
     INDEX idx_coi_factory (factory),
     CONSTRAINT fk_coi_order FOREIGN KEY (order_id) REFERENCES customer_orders(id) ON DELETE CASCADE
@@ -80,6 +83,7 @@ CREATE TABLE IF NOT EXISTS manufacturer_orders (
     notes TEXT NOT NULL,
     total_weight DOUBLE NOT NULL DEFAULT 0,
     created_by VARCHAR(120) NOT NULL DEFAULT '',
+    updated_by VARCHAR(120) NOT NULL DEFAULT '',
     device_code VARCHAR(32) NOT NULL DEFAULT '',
     created_at BIGINT NOT NULL DEFAULT 0,
     updated_at BIGINT NOT NULL DEFAULT 0,
@@ -102,6 +106,7 @@ CREATE TABLE IF NOT EXISTS manufacturer_order_items (
     total_weight DOUBLE NOT NULL DEFAULT 0,
     image_file VARCHAR(120) NOT NULL DEFAULT '',
     source_order_nos TEXT NOT NULL,
+    remarks TEXT NOT NULL,
     INDEX idx_moi_order (order_id),
     CONSTRAINT fk_moi_order FOREIGN KEY (order_id) REFERENCES manufacturer_orders(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
