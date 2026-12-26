@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../db.php';
+require_once __DIR__ . '/../helpers.php';
 
 header('X-Robots-Tag: noindex, nofollow, noarchive, nosnippet');
 header('Access-Control-Allow-Origin: *');
@@ -17,8 +18,7 @@ require_api_key();
 
 $action = $_GET['action'] ?? '';
 $pdo = get_pdo();
-ensure_sync_logs_table($pdo);
-ensure_users_estimate_column($pdo);
+ensure_schema_migrations($pdo);
 
 function ensure_users_estimate_column(PDO $pdo): void {
     try {
@@ -292,8 +292,22 @@ function handle_push(PDO $pdo): void {
         $findCo->execute([$uuid]);
         $existingId = $findCo->fetchColumn();
 
+        $existingManualBySig = [];
         if ($existingId) {
             $orderId = (int) $existingId;
+            // Preserve admin MANUAL* overrides so a stale device push cannot wipe them
+            $prevItemsStmt = $pdo->prepare('SELECT product_code, factory, weight, purity, compiled_mo_no FROM customer_order_items WHERE order_id = ?');
+            $prevItemsStmt->execute([$orderId]);
+            foreach ($prevItemsStmt->fetchAll() as $pi) {
+                $prevMo = trim((string) ($pi['compiled_mo_no'] ?? ''));
+                if ($prevMo !== '' && is_manual_override($prevMo)) {
+                    $sig = normalize_product_code((string) $pi['product_code']) . '|' .
+                        strtolower(trim((string) $pi['factory'])) . '|' .
+                        number_format((float) $pi['weight'], 2, '.', '') . '|' .
+                        strtolower(trim((string) $pi['purity']));
+                    $existingManualBySig[$sig] = $prevMo;
+                }
+            }
             $updateCo->execute([
                 $orderNo,
                 trim((string) ($co['customerName'] ?? '')),
@@ -332,18 +346,31 @@ function handle_push(PDO $pdo): void {
         foreach ($items as $it) {
             $wt = (float) ($it['weight'] ?? 0);
             $qty = max(1, (int) ($it['quantity'] ?? 1));
+            $code = trim((string) ($it['productCode'] ?? ''));
+            $fac = trim((string) ($it['factory'] ?? 'Unassigned')) ?: 'Unassigned';
+            $pur = trim((string) ($it['purity'] ?? '92.5%')) ?: '92.5%';
+            $moRef = trim((string) ($it['compiledMoNo'] ?? ''));
+            if (!is_manual_override($moRef)) {
+                $sig = normalize_product_code($code) . '|' .
+                    strtolower($fac) . '|' .
+                    number_format($wt, 2, '.', '') . '|' .
+                    strtolower($pur);
+                if (isset($existingManualBySig[$sig])) {
+                    $moRef = $existingManualBySig[$sig];
+                }
+            }
             $insCoItem->execute([
                 $orderId,
                 (int) ($it['slNo'] ?? $sl),
-                trim((string) ($it['productCode'] ?? '')),
+                $code,
                 trim((string) ($it['productName'] ?? '')),
-                trim((string) ($it['factory'] ?? 'Unassigned')) ?: 'Unassigned',
+                $fac,
                 $wt,
                 $qty,
-                trim((string) ($it['purity'] ?? '92.5%')) ?: '92.5%',
+                $pur,
                 (float) ($it['totalWeight'] ?? ($wt * $qty)),
                 trim((string) ($it['imageFile'] ?? '')),
-                trim((string) ($it['compiledMoNo'] ?? '')),
+                $moRef,
                 trim((string) ($it['remarks'] ?? '')),
             ]);
             $sl++;
@@ -441,6 +468,7 @@ function handle_push(PDO $pdo): void {
             $sl++;
         }
         $pushedManufacturerOrders++;
+        reconcile_after_mo_change($pdo, $orderNo, $serverTime);
     }
 
     // 4. Process deletions (soft-delete tombstone so other devices also remove them, and remove line items)
@@ -454,13 +482,19 @@ function handle_push(PDO $pdo): void {
         $deletedCount++;
     }
 
+    $findMoNoByUuid = $pdo->prepare('SELECT order_no FROM manufacturer_orders WHERE order_uuid = ?');
     $softDelMo = $pdo->prepare('UPDATE manufacturer_orders SET deleted_at = ?, updated_at = ? WHERE order_uuid = ?');
     $delMoItemsByUuid = $pdo->prepare('DELETE moi FROM manufacturer_order_items moi INNER JOIN manufacturer_orders mo ON mo.id = moi.order_id WHERE mo.order_uuid = ?');
     foreach (($body['deletedManufacturerOrderUuids'] ?? []) as $uuid) {
         $u = trim((string) $uuid);
         if ($u === '') continue;
+        $findMoNoByUuid->execute([$u]);
+        $deletedMoNo = (string) ($findMoNoByUuid->fetchColumn() ?: '');
         $delMoItemsByUuid->execute([$u]);
         $softDelMo->execute([$serverTime, $serverTime, $u]);
+        if ($deletedMoNo !== '') {
+            reconcile_after_mo_change($pdo, $deletedMoNo, $serverTime);
+        }
         $deletedCount++;
     }
 

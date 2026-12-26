@@ -122,3 +122,18 @@ CREATE TABLE IF NOT EXISTS sync_logs (
     synced_at BIGINT NOT NULL DEFAULT 0,
     INDEX idx_sync_logs_time (synced_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS exception_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    entity_type VARCHAR(32) NOT NULL,
+    entity_ref VARCHAR(64) NOT NULL,
+    entity_uuid VARCHAR(64) NOT NULL DEFAULT '',
+    action VARCHAR(48) NOT NULL,
+    changes_json MEDIUMTEXT NOT NULL,
+    reason_note TEXT NOT NULL,
+    admin_user VARCHAR(120) NOT NULL DEFAULT 'Admin',
+    created_at BIGINT NOT NULL DEFAULT 0,
+    INDEX idx_exc_created (created_at),
+    INDEX idx_exc_ref (entity_ref),
+    INDEX idx_exc_type (entity_type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
